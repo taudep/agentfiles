@@ -74,6 +74,7 @@ music) go in `public/` and load with `staticFile()`.
 | command | does |
 |---|---|
 | `npm run inspect -- --text \| --page N [--grid] \| --find T` | read the source, get coordinates |
+| `npm run sources -- OUT.pdf URL [ID…] [--article-pages N]` | article + HN comment pages → source PDF, usernames stripped and leak-checked |
 | `npm run paper` | render PDF pages, resolve PaperZoom targets |
 | `npm run narrate [-- --provider say\|--force\|--only ID]` | audio + timeline |
 | `npm run narrate -- --preview ID` | audition one scene → out/preview-ID.mp3 (video untouched) |

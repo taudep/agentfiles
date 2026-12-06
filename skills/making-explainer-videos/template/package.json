@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "inspect": "uv run --no-config --script scripts/inspect_pdf.py",
+    "sources": "uv run --no-config --script scripts/build_sources.py",
     "paper": "uv run --no-config --script scripts/extract_paper.py",
     "narrate": "node scripts/narrate.mjs",
     "studio": "remotion studio",

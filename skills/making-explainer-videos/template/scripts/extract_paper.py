@@ -103,7 +103,12 @@ def resolve_shot(doc: pymupdf.Document, shot: dict, where: str) -> dict:
             if not ends:
                 sys.exit(f"{where}: findEnd not found on page {shot['page']}: {shot['findEnd']!r}")
             region |= ends[0]
-            lines = lines_between(page, lines[0], ends[0]) if shot.get("highlight") else []
+            between = lines_between(page, lines[0], ends[0])
+            # Frame every full line of the passage, not just the start/end snippets: when the last
+            # line is short, both snippets sit on the left and the camera would crop the right edge.
+            for r in between:
+                region |= r
+            lines = between if shot.get("highlight") else []
         rect = norm_rect(region, page)
         rect = [max(0, rect[0] - PAD), max(0, rect[1] - PAD), min(1, rect[2] + PAD), min(1, rect[3] + PAD)]
     return {
