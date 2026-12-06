@@ -72,8 +72,10 @@ Two script locations: `<skill-dir>/scripts/new-video.sh` scaffolds; everything e
 
 ## Script rules (short-form)
 
-- **Hook with a number in the first sentence → argument → evidence → call to action.** No intro,
-  no "in this video", no recap.
+- **Shape: what it is → the two or three things worth knowing → the honest caveat → where to
+  find it.** Open by naming the thing and why it's interesting, plainly; lead with a number only
+  when the number is the interesting part. Close by saying once where the full source is. No
+  "in this video", no recap, no slogan or command as the last line.
 - **Length:** ElevenLabs v4 at `speed: 1.0` speaks about **2.6 words per second**:
   30 s ≈ 80 words, 60 s ≈ 155 words, 90 s ≈ 235. (The `say` draft voice runs faster, about 3.1.)
 - **Fact-check every line against the source.** Ranges stay ranges ("up to 70%" when the
@@ -81,11 +83,13 @@ Two script locations: `<skill-dir>/scripts/new-video.sh` scaffolds; everything e
   reported. Tell the user about every wording change to their script.
 - **Write for the ear:** spell out ports ("one one four three four"), model tags ("qwen three,
   four-B"), acronyms that TTS mangles ("Q4 K M"). Captions show the spoken form.
-- **Tone: a knowledgeable colleague explaining, not a pitch.** Energy comes from short sentences
-  and concrete numbers, not hype. No audio tags by default. Hype words ("brutal", "crank",
-  "insane", "game-changer") plus `[excited]` read as an overselling salesperson. Don't tag the
-  intro or outro: that's where `[excited]` sounded most overdone. Add a tag only if the user asks
-  for more energy, and never `[rushed]` on top of `speed`.
+- **Tone: a friend telling you about something cool they found.** Write every line as something
+  you'd say out loud to a coworker: contractions, first person, plain words, credit to the source
+  ("she argues…"). Energy comes from interesting facts, not delivery. On screen, use sentence-case
+  labels that restate the point; the end card is a plain links card. No audio tags by default
+  (`[excited]` reads as an overselling salesperson). If the user's STYLE.md sets a different
+  voice, it wins. Add a tag only if the user asks for more energy, and never `[rushed]` on top
+  of `speed`.
 
 ## Voice and secrets
 
