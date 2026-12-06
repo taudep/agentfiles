@@ -44,6 +44,9 @@ Two script locations: `<skill-dir>/scripts/new-video.sh` scaffolds; everything e
    pace and guardrails learned from past feedback). It overrides the defaults below. When the user
    gives new style feedback, update that file in the same turn. Then **read the whole source**:
    `npm run inspect -- --text` for PDFs; for other sources, save notes under `<project>/sources/`.
+   A web article plus Hacker News comments becomes the source PDF with
+   `npm run sources -- <out>.pdf <article-url> <comment-id>… --article-pages N`: narrow legible
+   pages, usernames stripped from the HTML before printing, and a leak check of the text layer.
 3. **Write `scenes.json`:** replace the example's `scenes[]` entirely (it's a reference, see
    [reference.md](reference.md)); keep `voice`. One scene = one claim + one visual.
 4. **Find zoom targets:** `npm run inspect -- --page N --grid`, then Read
