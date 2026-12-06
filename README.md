@@ -8,6 +8,7 @@ Personal collection of [Claude Code](https://claude.com/claude-code) configurati
 agentfiles/
 ├── agents/        # Custom subagent definitions
 ├── skills/        # Custom skills (SKILL.md + docs)
+├── incoming/      # Unvetted third-party skills — never installed
 ├── install-skill  # CLI to install skills from GitHub or a local directory
 └── install.sh     # Sets up this repo's tools (see below)
 ```
@@ -24,6 +25,10 @@ Each skill lives in its own directory containing a `SKILL.md` (the instructions 
 | [python-cli](skills/python-cli/SKILL.md) | Opinionated guide for building Python CLI programs — `uv` for packages, `click`/`rich`/`textual` for CLI/TUI, XDG config conventions, single-file scripts with PEP 723 inline dependencies. |
 | [taude](skills/taude/SKILL.md) | Maintains a personal LLM wiki inside an Obsidian vault — ingests articles archivore scrapes daily into synthesized, cross-referenced topic pages. |
 | [ux-review-laws-of-ux](skills/ux-review-laws-of-ux/SKILL.md) | Reviews UI/UX designs (artifacts, prototypes, screenshots) against the 30 laws from [lawsofux.com](https://lawsofux.com/), grouped into seven review lenses, with a ranked findings table. |
+
+### incoming/
+
+Third-party skills waiting to be vetted. `install.sh` and `install-skill` skip this folder, so nothing in it is installed. See [incoming/README.md](incoming/README.md). It holds the five `postzen-*` social-media skills (post, analyze-competitors, edit, trial-reels, comment-to-dm).
 
 ### agents/
 
