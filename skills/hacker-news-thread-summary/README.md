@@ -6,12 +6,15 @@ quoted comments.
 
 ## What it does
 
-Given a `news.ycombinator.com/item` link (asks for one if not given), fetches
-the thread, identifies its actual payoff (the fact that reframes the headline
+Given a `news.ycombinator.com/item` link (asks for one if not given), reads
+the full comment tree from the Algolia HN API, identifies its actual payoff (the fact that reframes the headline
 claim, or the practical technique that emerged), drafts a post around that —
 title, attribution line, opening hook, body organized by argument, closing
 upshot — runs it through `economist-style`, and saves it into the Obsidian
 vault's `ai-drafted/` folder as a `draft: true` note tagged `ai-drafted`.
+It also draws an Art Deco cover for each post with `scripts/deco.py`
+(worked examples in `reference/covers/examples.py`), embeds it at the top of
+the note, and points the post's `images:` link preview at it.
 
 This is a straight writing skill: the input is a thread link, the output is
 an article about that thread's discussion. It has nothing to do with
