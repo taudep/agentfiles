@@ -1,6 +1,6 @@
 ---
 name: taude
-description: Use this skill to maintain Todd's personal LLM wiki inside his Obsidian vault — ingesting new articles archivore drops into the Raw folder, answering questions against the wiki, and linting it for health. Triggers on "/taude ingest", "/taude status", "/taude lint", "ingest my wiki", "update the wiki", "what's in my wiki about X".
+description: Use this skill to maintain Todd's personal LLM wiki inside his Obsidian vault — ingesting new articles archivore drops into the Raw folder, answering questions against the wiki, and linting it for health. Triggers on "/taude ingest", "/taude status", "/taude status detailed", "detailed status", "/taude lint", "ingest my wiki", "update the wiki", "what's in my wiki about X".
 ---
 
 # taude — Personal LLM Wiki
@@ -108,6 +108,22 @@ build up coherently and context stays manageable. Report progress between batche
 Report: count of unprocessed raw files, timestamp of the last `ingest`/`lint` entry in
 `log.md`, count of topic pages, count of Proposed topics awaiting approval, count of
 `topic/unfiled` raw files. No writes.
+
+## Operation: `/taude status detailed` ("detailed status")
+
+Everything `/taude status` reports, plus a per-topic breakdown under the topic page
+count: one row per page in `Topics/`, sorted by source count (highest first), with
+columns for topic page name, slug, source count and `updated` date. No writes.
+
+- **Source count:** the `sources:` value in the page's frontmatter.
+- **Cross-check:** count raw files tagged with that slug
+  (`rg -l '^\s*- topic/<slug>$' Raw/[0-9]*.md | wc -l`). If it differs from
+  `sources:`, show both numbers in the row, e.g. `26 (34 tagged)`. Don't fix it; say
+  that `/taude lint` can settle it. Frontmatter counts can lag behind the tags when
+  ingest runs on two machines at once, and a lagging count is easy to miss otherwise.
+- Pages with 1 source get a "seed" marker so thin topics are easy to spot.
+- End with the unfiled count repeated as the last row (`unfiled`, no page),
+  so every raw file is accounted for in one table.
 
 ## Operation: `/taude lint`
 
