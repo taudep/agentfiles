@@ -99,6 +99,12 @@ cd "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Todd's Obsidian Vault/Arc
     run interactively, this goes to chat. When run headless (`claude -p`), fold it into
     the `log.md` entry so nothing is lost.
 
+**Scheduled runs:** `scripts/ingest_pending.sh` (run in the Archivore folder) exits 0
+when there is work (an unstamped raw file, or `schema.md` newer than `log.md`, so unfiled
+files may back-fill) and 1 when there's none. The scheduler's `taude-ingest` task uses it as
+`only_if:`, so an empty day costs nothing and leaves no zero-item `log.md` entry. Keep it in
+step with steps 1 and 7: if ingest learns a new kind of work, teach the script too.
+
 **Backlog note:** the first-ever run will find ~275 unprocessed files. Process them in
 date order, in batches (e.g. 20-30 at a time) rather than one giant pass, so topic pages
 build up coherently and context stays manageable. Report progress between batches.
