@@ -1,6 +1,6 @@
 # agentfiles
 
-Personal collection of [Claude Code](https://claude.com/claude-code) configuration files — custom skills and agents — shared across projects.
+Personal collection of [Claude Code](https://claude.com/claude-code) configuration files — custom skills and agents — shared across projects. The skills are installed for Codex, OpenCode and Pi too.
 
 ## Structure
 
@@ -50,7 +50,14 @@ Run once after cloning to set up this repo's tools:
 ./install.sh
 ```
 
-This symlinks `install-skill` into `~/.local/bin` (creating it if needed) so it's available as a bare command, and symlinks each skill in `skills/` into `~/.claude/skills/`. It's safe to re-run — it skips anything already correctly linked or merged, and refuses to overwrite a file at the destination that isn't a symlink it created. To use different directories, set `BIN_DIR` and/or `CLAUDE_DIR`:
+This symlinks `install-skill` into `~/.local/bin` (creating it if needed) so it's available as a bare command, and symlinks each skill in `skills/` into the folders the coding agents read:
+
+| Folder | Read by |
+|---|---|
+| `~/.claude/skills/` | Claude Code |
+| `~/.agents/skills/` | Codex, OpenCode, Pi |
+
+It's safe to re-run — it skips anything already correctly linked or merged, and refuses to overwrite a file at the destination that isn't a symlink it created. To use different directories, set `BIN_DIR`, `CLAUDE_DIR` and/or `AGENTS_SKILLS_DIR`:
 
 ```sh
 BIN_DIR=/usr/local/bin sudo -E ./install.sh
