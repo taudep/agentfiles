@@ -6,10 +6,11 @@
 | --- | --- |
 | System settings, SSH, Tailscale, PATH | `headlessModule` in `nix-darwin-config` |
 | Splash and Rex boot services | `headlessModule`; logs in `~/splash-server` and `~/rex-server` |
-| neovim, emacs, ripgrep, fd, glow, jq, lazygit | `headlessModule`, from nixpkgs |
+| neovim, emacs, ripgrep, fd, glow, jq, lazygit, mise, autojump, television, starship | `headlessModule`, from nixpkgs |
 | splash, rex-app, codex, opencode, pi-coding-agent, gh, uv | `headlessModule`, through Homebrew |
 | Homebrew, Command Line Tools, Nix, Claude Code | `scripts/setup.sh`: Nix can't bootstrap itself or Homebrew, and Claude Code updates itself |
 | Doom Emacs | `scripts/doom.sh`: it manages its own packages; config linked from `dot-local` |
+| Starship and Doom config | the `dot-local` clone that `scripts/doom.sh` makes; `git pull` there to update |
 
 System settings come from the [headless](https://github.com/kunchenguid/headless)
 module, pinned to a reviewed commit in `nix-darwin-config`. Read its diff before
