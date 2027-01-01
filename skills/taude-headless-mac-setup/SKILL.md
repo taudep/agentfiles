@@ -103,10 +103,18 @@ $SKILL/scripts/check.sh HOST
 Splash downloads the model on first start, so its checks fail until
 `~/splash-server/splash.log` says `Ready`. Wait for that in the background.
 
-## 5. Sign-ins
+## 5. Sign-ins and Doom Emacs
 
 Todd signs in to what he wants: `ssh -t HOST gh auth login`, and `claude`,
 `codex`, `pi` and `opencode` once each. Splash needs no sign-in.
+
+Once `gh` is signed in, install Doom Emacs, whose config is in a private repo:
+
+```sh
+ssh HOST bash -s < $SKILL/scripts/doom.sh
+```
+
+Done when its last line is `doom installed`.
 
 ## 6. Restart test
 

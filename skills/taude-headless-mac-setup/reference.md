@@ -11,6 +11,8 @@
 | Codex | `brew install --cask codex` | |
 | OpenCode, Pi, uv, gh | `brew install opencode pi-coding-agent uv gh` | |
 | Claude Code | `claude.ai/install.sh`, which updates itself | `~/.local/bin/claude` |
+| Neovim, Emacs, ripgrep, fd | `environment.systemPackages` in `machine.nix` | |
+| Doom Emacs | `scripts/doom.sh` | `~/.config/emacs`; config linked from `dot-local` |
 | Nix, nix-darwin | Determinate installer, pinned by hash | config in `~/headless` |
 
 Settings come from the [headless](https://github.com/kunchenguid/headless)
@@ -81,6 +83,8 @@ Edit `~/headless/machine.nix` or `settings.json` on the Mac; Todd then runs
 - **gh's token** may land in plain text in `~/.config/gh/hosts.yml`, because the
   login keychain is locked without a GUI login. FileVault off makes that readable
   to a thief; revoke it on GitHub if the Mac goes missing.
+- **Doom after an Emacs upgrade**: run `doom sync --rebuild` on the Mac, or packages
+  compiled for the old Emacs misbehave.
 - **Xcode** is not installed and Splash does not need it.
 
 ## Undoing it

@@ -14,7 +14,7 @@ Sets up an Apple silicon Mac as an always-on headless machine over SSH, with Tod
 - **Always on:** never sleeps, starts after a power cut, key-only SSH, services that start with nobody logged in. Siri, Spotlight indexing and Power Nap off.
 - **Away from home:** Tailscale, started at boot (optional)
 - **Local model:** [Splash](https://github.com/incoai/splash) serving Qwen4-35B-A3B in 8-bit, on localhost
-- **Dev tools:** Rex, Claude Code, Codex, Pi, OpenCode, uv, gh, git, Homebrew, Nix and nix-darwin
+- **Dev tools:** Rex, Claude Code, Codex, Pi, OpenCode, Neovim, Doom Emacs, uv, gh, git, Homebrew, Nix and nix-darwin
 
 ## Scripts
 
@@ -23,6 +23,7 @@ Sets up an Apple silicon Mac as an always-on headless machine over SSH, with Tod
 | `stage.sh HOST` | your computer | Renders the config and copies it over; changes no settings |
 | `setup.sh` | the Mac | Everything that needs the admin password, which you type yourself |
 | `dev-tools.sh` | the Mac | The dev tools; run by `setup.sh` or on its own |
+| `doom.sh` | the Mac | Doom Emacs, with the config from `dot-local`; needs `gh` signed in |
 | `check.sh HOST` | your computer | Reads every setting and service back |
 
 ## Caveats
