@@ -4,13 +4,13 @@
 
 | Part | Where it's set |
 | --- | --- |
-| System settings, SSH, Tailscale, PATH | `headlessModule` in `nix-darwin-config` |
-| Splash and Rex boot services | `headlessModule`; logs in `~/splash-server` and `~/rex-server` |
-| neovim, emacs, ripgrep, fd, glow, jq, lazygit, mise, autojump, television, starship | `headlessModule`, from nixpkgs |
-| splash, rex-app, codex, opencode, pi-coding-agent, gh, uv | `headlessModule`, through Homebrew |
+| System settings, SSH, Tailscale | `headless-mac.nix` in `nix-darwin-config` |
+| Splash and Rex, and their boot services | `headless-mac.nix`; logs in `~/splash-server` and `~/rex-server` |
+| neovim, emacs, ripgrep, fd, glow, jq, lazygit, mise, autojump, television, starship | `dev-tools.nix`, from nixpkgs |
+| codex, opencode, pi-coding-agent, gh, uv | `dev-tools.nix`, through Homebrew |
+| Shell setup, aliases, dotfiles from `dot-local` | `dev-tools.nix` |
 | Homebrew, Command Line Tools, Nix, Claude Code | `scripts/setup.sh`: Nix can't bootstrap itself or Homebrew, and Claude Code updates itself |
-| Doom Emacs | `scripts/doom.sh`: it manages its own packages; config linked from `dot-local` |
-| Starship and Doom config | the `dot-local` clone that `scripts/doom.sh` makes; `git pull` there to update |
+| Doom Emacs | `scripts/doom.sh`: it manages its own packages |
 
 System settings come from the [headless](https://github.com/kunchenguid/headless)
 module, pinned to a reviewed commit in `nix-darwin-config`. Read its diff before
@@ -43,7 +43,7 @@ moving the pin.
 
 ## Changing Splash
 
-Its model and flags are in `headlessModule`. To restart it without sudo, stop it;
+Its model is `splash.model`; its flags are in `headless-mac.nix`. To restart it without sudo, stop it;
 launchd starts it again within a minute:
 
 ```sh
@@ -62,7 +62,7 @@ Measured with Q8_0 on an M4 Pro with 64 GB: 41 GB in use before context, no swap
   `environment.systemPath`; `~/.zprofile` is not read. Rex reports this as "rex was
   not found on HOST".
 - **Locked out**: with password login off, a lost key means a screen and
-  keyboard. Add keys to `sshKeys` in `headlessModule`.
+  keyboard. Add keys to `headless.sshKeys`.
 - **Rex down right after a restart**: `launchctl print system/local.rex` shows
   `OS_REASON_EXEC`, and the system log says "Security policy would not allow
   process". macOS refused the first launch, seconds into boot; launchd's retry 30

@@ -32,6 +32,12 @@ if [ ! -x "$HOME/.local/bin/claude" ]; then
   bash "$T/claude.sh" < /dev/null
 fi
 
+# The dotfiles are in a private repo, so Nix needs a GitHub token to fetch them.
+export PATH="/opt/homebrew/bin:$PATH"
+command -v gh > /dev/null || brew install gh
+gh auth status > /dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web
+NIX_CONFIG="access-tokens = github.com=$(gh auth token)"; export NIX_CONFIG
+
 echo "==> Configuration: $CONFIG from $BRANCH"
 [ -e "$REPO" ] || git clone -q https://github.com/taudep/taude-nix "$REPO"
 [ -z "$(git -C "$REPO" status --porcelain)" ] || { echo "$REPO has uncommitted changes; commit or discard them first"; exit 1; }
@@ -47,6 +53,10 @@ for f in activate verify; do
   curl -fsSL "https://raw.githubusercontent.com/kunchenguid/headless/$REV/skills/headless/scripts/mac/remote/$f.sh" -o "$HOME/headless/$f.sh"
 done
 [ -z "${BUILD_ONLY:-}" ] || { echo "Built $SYSTEM"; exit 0; }
+
+unset NIX_CONFIG
+# An earlier setup linked this whole folder to a dot-local clone; Nix links the files.
+if [ -L "$HOME/.config/doom" ]; then rm "$HOME/.config/doom"; fi
 
 echo "==> Switching"
 sudo /bin/bash "$HOME/headless/activate.sh" "$SYSTEM"

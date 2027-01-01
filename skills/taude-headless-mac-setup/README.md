@@ -16,14 +16,14 @@ Sets up an Apple silicon Mac as an always-on headless machine over SSH, with Tod
 - **Local model:** [Splash](https://github.com/incoai/splash) serving Qwen4-35B-A3B in 8-bit, on localhost
 - **Dev tools:** Rex, Claude Code, Codex, Pi, OpenCode, Neovim, Doom Emacs, lazygit, jq, fd, ripgrep, glow, mise, autojump, television, starship, uv, gh, git, Homebrew, Nix and nix-darwin
 
-The settings, tools and services are declared in [nix-darwin-config](https://github.com/taudep/taude-nix) (`headlessModule`). The scripts only do what Nix can't.
+The settings, tools and services are declared in [nix-darwin-config](https://github.com/taudep/taude-nix), in two modules: `headless-mac` and `dev-tools`. The scripts only do what Nix can't.
 
 ## Scripts
 
 | Script | Runs on | Does |
 |---|---|---|
 | `setup.sh` | the Mac | Bootstraps Homebrew, Nix and Claude Code, then applies `nix-darwin-config`; you type the password |
-| `doom.sh` | the Mac | Doom Emacs, with the config from `dot-local`; needs `gh` signed in |
+| `doom.sh` | the Mac | Doom Emacs; Nix links its config |
 | `check.sh HOST` | your computer | Reads every setting and service back |
 
 ## Caveats

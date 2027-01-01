@@ -13,12 +13,16 @@ Todd types every password himself: hand him the `ssh -t` command to run in his
 own Terminal, then verify the result over SSH. Before changing a choice made
 here, or when something fails, read [reference.md](reference.md).
 
-**The machine is declared in Nix**: `headlessModule` in `nix-darwin-config`
-(`~/dev/repos/nix-darwin-config`, public GitHub repo `taudep/taude-nix`) holds its
-settings, tools and services. Scripts here only bootstrap what Nix can't install.
+**The machine is declared in Nix**, in `nix-darwin-config`
+(`~/dev/repos/nix-darwin-config`, public GitHub repo `taudep/taude-nix`):
+`modules/headless-mac.nix` is the machine and its services, `modules/dev-tools.nix` the
+tools, shell and dotfiles. Scripts here only bootstrap what Nix can't install.
+
+**Only want the dev tools on a Mac that isn't headless?** Use that repo's `dev-tools`
+configuration, as its README describes, instead of this skill.
 
 **Already set up?** Run `$SKILL/scripts/check.sh HOST` and fix only what it
-reports. To add a tool or change a setting, edit `headlessModule`, build it, get
+reports. To add a tool or change a setting, edit the module, build it, get
 the change merged, then have Todd run step 4's command. Add the tool to
 `scripts/check.sh` too.
 
@@ -70,12 +74,12 @@ his password to unlock the disk; the rest of this skill still applies.
 
 ## 4. Declare and apply
 
-1. In `nix-darwin-config`, use the `headless-mini` entry or add one beside it that
-   calls `headlessModule` with the Mac's `username` and `splashModel`. Give it a
+1. In `nix-darwin-config`, use the `headless-mini` entry or add one beside it with
+   the Mac's `headless.user`, `headless.sshKeys` and, if wanted, `splash.model`. Give it a
    generic name: the repo is public, so the real hostname stays out.
 2. Key-only SSH is about to lock out every machine without a listed key. Ask for
    a second device's public key, or a backup of this one, and list them in
-   `sshKeys`.
+   `headless.sshKeys`.
 3. Build it: `nix build --no-link .#darwinConfigurations.NAME.system`. Push it.
 4. Copy the script over, then Todd runs it. `BRANCH` is only for an unmerged change:
 
@@ -84,11 +88,12 @@ his password to unlock the disk; the rest of this skill still applies.
    ssh -t HOST '~/headless/setup.sh NAME [BRANCH]'
    ```
 
+The first time, it has Todd sign in to GitHub: the dotfiles are in a private repo.
 It asks for the admin password, possibly more than once, and Homebrew may want
 Return pressed. It is safe to run again after a failure. To build without
 switching, put `BUILD_ONLY=1` before it.
 
-**Tailscale** is on in `headlessModule`. Todd joins it, opening
+**Tailscale** is on in `headless-mac.nix`. Todd joins it, opening
 the link this prints in a browser signed in to his tailnet:
 
 ```sh
@@ -110,10 +115,10 @@ Splash downloads the model on first start, so its checks fail until
 
 ## 5. Sign-ins and Doom Emacs
 
-Todd signs in to what he wants: `ssh -t HOST gh auth login`, and `claude`,
+Todd signs in to what he wants: `claude`,
 `codex`, `pi` and `opencode` once each. Splash needs no sign-in.
 
-Once `gh` is signed in, install Doom Emacs, whose config is in a private repo:
+Install Doom Emacs; Nix has already linked its config:
 
 ```sh
 ssh HOST bash -s < $SKILL/scripts/doom.sh
