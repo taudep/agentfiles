@@ -10,7 +10,7 @@
 | codex, opencode, pi-coding-agent, gh, node, superfile (`spf`), uv | `dev-tools.nix`, through Homebrew |
 | Shell setup, aliases, dotfiles from `dot-local` | `dev-tools.nix` |
 | Homebrew, Command Line Tools, Nix, Claude Code | `scripts/setup.sh`: Nix can't bootstrap itself or Homebrew, and Claude Code updates itself |
-| Claude Code skills | `dev-tools.nix` clones `agentfiles` into `~/dev/repos` and runs its `install.sh` |
+| Skills for the coding agents | `dev-tools.nix` clones `agentfiles` into `~/dev/repos` and runs its `install.sh` |
 | LazyVim | config: `dev-tools.nix`, from its starter repo; it manages its own plugins |
 | Prompt with the Mac's name, in orange | `devTools.remotePrompt`, set in the machine's entry |
 | Doom Emacs | `scripts/doom.sh`: it manages its own packages |

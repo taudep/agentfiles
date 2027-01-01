@@ -14,8 +14,10 @@ if [ -f ~/headless/verify.sh ]; then bash ~/headless/verify.sh < /dev/null; else
 for c in brew git claude codex pi opencode uv gh nvim emacs doom lazygit jq just fd rg fzf bat go node spf glow mise autojump tv starship rex splash nix; do
   p="$(zsh -c "command -v $c" < /dev/null)" && ok "$c: $p" || fail "$c on the SSH PATH"
 done
-n=0; for d in ~/dev/repos/agentfiles/skills/*/; do [ "$(readlink ~/.claude/skills/"$(basename "$d")")" = "${d%/}" ] || n=1; done
-[ $n = 0 ] && ok "agentfiles skills linked for Claude Code" || fail "agentfiles skills linked for Claude Code"
+for a in "$HOME/.claude/skills" "$HOME/.agents/skills"; do # Claude Code; Codex, OpenCode and Pi
+  n=0; for d in ~/dev/repos/agentfiles/skills/*/; do [ "$(readlink "$a/$(basename "$d")")" = "${d%/}" ] || n=1; done
+  [ $n = 0 ] && ok "agentfiles skills linked in $a" || fail "agentfiles skills linked in $a"
+done
 t "Screen Sharing on" nc -z -w 2 127.0.0.1 5900
 [ "$(defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2> /dev/null)" = 0 ] \
   && ok "macOS updates wait to be installed" || fail "macOS updates wait to be installed"
