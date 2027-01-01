@@ -29,6 +29,9 @@ Nap, Spotlight indexing and Siri off.
   the headless skill's `admin.sh` has to write the password.
 - **LaunchDaemons with `UserName`**, rather than LaunchAgents, which wait for a
   login. Neither service runs as root.
+- **Tailscale as the open-source daemon**, through nix-darwin, because the Mac
+  app needs a login. It carries plain SSH: Tailscale SSH stays off, so the same
+  keys apply.
 - **Rex needs our own daemon.** `rex server install` supports Linux and Windows
   only, and Rex's docs do not cover a headless Mac.
 - **Splash listens on localhost**, reached by SSH tunnel. It has no
@@ -69,6 +72,8 @@ Edit `~/headless/machine.nix` or `settings.json` on the Mac; Todd then runs
   process". macOS refused the first launch, seconds into boot; launchd's retry 30
   seconds later ran. `check.sh` waits for it. If the retries fail too, check the
   app with `spctl -a -vv /Applications/Rex.app` before clearing its quarantine.
+- **A host key prompt on the tailnet name** is expected the first time. Compare
+  it with the fingerprint already known for the local name.
 - **Wi-Fi**: Ethernet is the safer link for a headless Mac, above all with
   FileVault on, where unlocking over Wi-Fi is untested.
 - **macOS updates** install and restart by themselves. That is fine with

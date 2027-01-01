@@ -2,11 +2,12 @@
 # stage.sh - render the headless config for a Mac and copy it there. Changes no
 # settings and needs no admin password.
 #
-# usage: stage.sh HOST [--model MODEL] [--key PUBKEY_FILE]... [--replace] [--render-only]
+# usage: stage.sh HOST [--model MODEL] [--key PUBKEY_FILE]... [--no-tailscale] [--replace] [--render-only]
 #
 #   --model MODEL   Splash model (default unsloth/Qwen4-35B-A3B-GGUF:Q8_0)
 #   --key FILE      another public key that may sign in (repeatable);
 #                   ~/.ssh/id_ed25519.pub is always included
+#   --no-tailscale  leave Tailscale off
 #   --replace       overwrite an earlier ~/headless and ~/splash-server/serve.sh
 #   --render-only   write the files locally and stop
 set -euo pipefail
@@ -15,11 +16,12 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"
 REV=e9168b7977b39c488241fbfb62bbb12268cd2862 # same commit as templates/flake.nix
 HOST="${1:?usage: stage.sh HOST [options]}"; shift
 MODEL=unsloth/Qwen4-35B-A3B-GGUF:Q8_0
-KEYS=("$HOME/.ssh/id_ed25519.pub"); REPLACE=""; RENDER_ONLY=""
+KEYS=("$HOME/.ssh/id_ed25519.pub"); TAILSCALE=true; REPLACE=""; RENDER_ONLY=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --model) MODEL="${2:?}"; shift 2 ;;
     --key) KEYS+=("${2:?}"); shift 2 ;;
+    --no-tailscale) TAILSCALE=false; shift ;;
     --replace) REPLACE=1; shift ;;
     --render-only) RENDER_ONLY=1; shift ;;
     *) die "unknown option $1" ;;
@@ -33,6 +35,10 @@ USER_THERE="$(on id -un)" || die "cannot sign in to $HOST with a key"
 [[ "$USER_THERE" =~ ^[a-z0-9_][a-z0-9_-]*$ ]] || die "odd account name: $USER_THERE"
 on 'test "$HOME" = "/Users/$(id -un)"' || die "home folder is not /Users/$USER_THERE"
 on 'id -Gn | tr " " "\n" | grep -qx admin' || die "$USER_THERE is not an admin on $HOST"
+
+if [ "$TAILSCALE" = true ] && on 'test -d /Applications/Tailscale.app'; then
+  die "$HOST has the Tailscale app, and two Tailscales conflict; use --no-tailscale"
+fi
 
 OUT="$(mktemp -d)"; mkdir "$OUT/headless" "$OUT/splash-server"
 render() { sed -e "s|@USER@|$USER_THERE|g" -e "s|@MODEL@|$MODEL|g" "$HERE/templates/$1" > "$2"; }
@@ -55,7 +61,7 @@ cat > "$OUT/headless/settings.json" <<J
   "sshKeys": [$keys],
   "keyOnlySsh": true,
   "autoLogin": false,
-  "tailscale": { "enable": false },
+  "tailscale": { "enable": $TAILSCALE },
   "extras": {
     "neverSleep": true,
     "startAfterPowerLoss": true,

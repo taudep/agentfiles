@@ -83,6 +83,17 @@ It asks for the admin password, possibly more than once, and Homebrew may want
 Return pressed. It installs Homebrew, the dev tools, Splash, Nix and nix-darwin,
 then starts both services. It is safe to run again after a failure.
 
+**Tailscale** is on unless staged with `--no-tailscale`. Todd joins it, opening
+the link this prints in a browser signed in to his tailnet:
+
+```sh
+ssh -t HOST 'sudo /run/current-system/sw/bin/tailscale up --hostname=NAME'
+```
+
+Then in the admin console he turns off **key expiry** for this machine;
+otherwise it drops off the tailnet in about six months. `setup.sh` reports
+`FAIL Tailscale connected` until he has joined.
+
 Done when it prints `SETUP DONE` **and** `check.sh` passes:
 
 ```sh
@@ -114,4 +125,5 @@ and nobody signed in at the screen. Then give Todd the connection commands:
 | Chat in a browser | `ssh -N -L 8000:127.0.0.1:8000 HOST`, then open <http://127.0.0.1:8000> |
 | Call the API | Same tunnel, base URL `http://127.0.0.1:8000/v1` |
 | Run a coding agent on the local model | `ssh -t HOST splash opencode` (or `claude`, `codex`, `pi`) |
+| Connect away from home | The same commands with the tailnet name in place of HOST |
 | Open Rex sessions | Rex app: **Add Remote Host…** `ssh://HOST`, or `rex -S ssh://HOST ls` |
