@@ -14,6 +14,9 @@ if [ -f ~/headless/verify.sh ]; then bash ~/headless/verify.sh < /dev/null; else
 for c in brew git claude codex pi opencode uv gh nvim emacs doom lazygit jq just fd rg fzf bat go node spf glow mise autojump tv starship rex splash nix; do
   p="$(zsh -c "command -v $c" < /dev/null)" && ok "$c: $p" || fail "$c on the SSH PATH"
 done
+t "Screen Sharing on" nc -z -w 2 127.0.0.1 5900
+[ "$(defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2> /dev/null)" = 0 ] \
+  && ok "macOS updates wait to be installed" || fail "macOS updates wait to be installed"
 # Just after a restart, macOS may refuse the first launch of Rex (launchd retries
 # after 30 seconds) and Splash is still loading its model.
 for _ in $(seq 1 15); do

@@ -25,6 +25,9 @@ moving the pin.
 - **Separate from the laptops' `mkBaseConfig`**, which removes apps and upgrades
   every Homebrew package on each switch. Here a switch upgrades nothing; Todd runs
   `brew upgrade` when a restart of Splash and Rex is fine.
+- **macOS updates wait.** They download but aren't installed, because installing
+  restarts the Mac and ends Rex sessions. Todd runs
+  `sudo softwareupdate --install --all --restart` when it suits.
 - **Automatic login off.** It would store the login password in
   `/etc/kcpassword`, readable by anyone with root. LaunchDaemons start without a
   login, so only GUI apps would need it. To turn it on, FileVault must be off and
