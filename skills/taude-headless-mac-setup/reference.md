@@ -6,8 +6,8 @@
 | --- | --- |
 | System settings, SSH, Tailscale | `headless-mac.nix` in `nix-darwin-config` |
 | Splash and Rex, and their boot services | `headless-mac.nix`; logs in `~/splash-server` and `~/rex-server` |
-| neovim, emacs, ripgrep, fd, glow, jq, lazygit, mise, autojump, television, starship | `dev-tools.nix`, from nixpkgs |
-| codex, opencode, pi-coding-agent, gh, uv | `dev-tools.nix`, through Homebrew |
+| neovim, emacs, ripgrep, fd, fzf, bat, glow, jq, lazygit, go, mise, autojump, television, starship | `dev-tools.nix`, from nixpkgs |
+| codex, opencode, pi-coding-agent, gh, node, uv | `dev-tools.nix`, through Homebrew |
 | Shell setup, aliases, dotfiles from `dot-local` | `dev-tools.nix` |
 | Homebrew, Command Line Tools, Nix, Claude Code | `scripts/setup.sh`: Nix can't bootstrap itself or Homebrew, and Claude Code updates itself |
 | Doom Emacs | `scripts/doom.sh`: it manages its own packages |
