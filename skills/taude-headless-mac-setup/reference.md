@@ -1,30 +1,27 @@
 # Reference
 
-## What ends up on the Mac
+## What installs what
 
-| Part | Installed by | Where |
-| --- | --- | --- |
-| Command Line Tools (git) | Homebrew's installer | |
-| Homebrew | its installer | `/opt/homebrew` |
-| Splash | `brew install incoai/tap/splash` | config and log in `~/splash-server` |
-| Rex | `brew install --cask rex-app` | log in `~/rex-server` |
-| Codex | `brew install --cask codex` | |
-| OpenCode, Pi, uv, gh | `brew install opencode pi-coding-agent uv gh` | |
-| Claude Code | `claude.ai/install.sh`, which updates itself | `~/.local/bin/claude` |
-| Neovim, Emacs, ripgrep, fd | `environment.systemPackages` in `machine.nix` | |
-| Doom Emacs | `scripts/doom.sh` | `~/.config/emacs`; config linked from `dot-local` |
-| Nix, nix-darwin | Determinate installer, pinned by hash | config in `~/headless` |
+| Part | Where it's set |
+| --- | --- |
+| System settings, SSH, Tailscale, PATH | `headlessModule` in `nix-darwin-config` |
+| Splash and Rex boot services | `headlessModule`; logs in `~/splash-server` and `~/rex-server` |
+| neovim, emacs, ripgrep, fd, glow, jq, lazygit | `headlessModule`, from nixpkgs |
+| splash, rex-app, codex, opencode, pi-coding-agent, gh, uv | `headlessModule`, through Homebrew |
+| Homebrew, Command Line Tools, Nix, Claude Code | `scripts/setup.sh`: Nix can't bootstrap itself or Homebrew, and Claude Code updates itself |
+| Doom Emacs | `scripts/doom.sh`: it manages its own packages; config linked from `dot-local` |
 
-Settings come from the [headless](https://github.com/kunchenguid/headless)
-nix-darwin module, pinned to a reviewed commit in `templates/flake.nix` and
-`scripts/stage.sh` (change both together, after reading the diff): no system or
-disk sleep, start after power loss, wake for network, key-only SSH, and Power
-Nap, Spotlight indexing and Siri off.
+System settings come from the [headless](https://github.com/kunchenguid/headless)
+module, pinned to a reviewed commit in `nix-darwin-config`. Read its diff before
+moving the pin.
 
 ## Choices, and why
 
 - **The headless module without its own scripts.** Those need the admin password
   in a secret store. Here Todd types it into one script instead.
+- **Separate from the laptops' `mkBaseConfig`**, which removes apps and upgrades
+  every Homebrew package on each switch. Here a switch upgrades nothing; Todd runs
+  `brew upgrade` when a restart of Splash and Rex is fine.
 - **Automatic login off.** It would store the login password in
   `/etc/kcpassword`, readable by anyone with root. LaunchDaemons start without a
   login, so only GUI apps would need it. To turn it on, FileVault must be off and
@@ -38,14 +35,15 @@ Nap, Spotlight indexing and Siri off.
   only, and Rex's docs do not cover a headless Mac.
 - **Splash listens on localhost**, reached by SSH tunnel. It has no
   authentication by default. For LAN use, add `--host 0.0.0.0`,
-  `--allowed-host HOST` and `SPLASH_API_KEY` in `serve.sh`.
+  `--allowed-host HOST` and `SPLASH_API_KEY`. Keep the key out of Nix: the repo is
+  public and `/nix/store` is readable by every account.
 - **`--idle-release off`** keeps the model in memory; the default frees it after
   10 idle minutes, and the next request waits for a reload.
 
 ## Changing Splash
 
-Edit `~/splash-server/serve.sh`, then stop the server; launchd starts it again
-within a minute, without sudo:
+Its model and flags are in `headlessModule`. To restart it without sudo, stop it;
+launchd starts it again within a minute:
 
 ```sh
 ssh HOST 'kill "$(launchctl print system/local.splash | awk "/^\tpid = /{print \$3}")"'
@@ -57,18 +55,13 @@ hold the rest. Splash's `docs/performance.md` lists picks for 16 and 24 GB Macs.
 Measured with Q8_0 on an M4 Pro with 64 GB: 41 GB in use before context, no swap,
 143 tokens/s on a short coding prompt.
 
-## Changing the nix-darwin config
-
-Edit `~/headless/machine.nix` or `settings.json` on the Mac; Todd then runs
-`ssh -t HOST '~/headless/setup.sh'` again.
-
 ## Gotchas
 
-- **`command not found` over SSH** for brew-installed tools: non-interactive SSH
-  reads `~/.zshenv`, not `~/.zprofile`. `dev-tools.sh` writes the PATH there. Rex
-  reports this as "rex was not found on HOST".
+- **`command not found` over SSH**: the PATH for non-interactive SSH comes from
+  `environment.systemPath`; `~/.zprofile` is not read. Rex reports this as "rex was
+  not found on HOST".
 - **Locked out**: with password login off, a lost key means a screen and
-  keyboard. Add keys to `sshKeys` in `settings.json`.
+  keyboard. Add keys to `sshKeys` in `headlessModule`.
 - **Rex down right after a restart**: `launchctl print system/local.rex` shows
   `OS_REASON_EXEC`, and the system log says "Security policy would not allow
   process". macOS refused the first launch, seconds into boot; launchd's retry 30
@@ -91,6 +84,5 @@ Edit `~/headless/machine.nix` or `settings.json` on the Mac; Todd then runs
 
 `sudo /run/current-system/sw/bin/darwin-uninstaller` removes nix-darwin, then
 `sudo /nix/nix-installer uninstall` removes Nix. Move `/etc/*.before-nix-darwin`
-back and delete `/etc/ssh/sshd_config.d/000-headless.conf`. For Splash,
-`sudo launchctl bootout system/local.splash` and delete its plist. The original
+back and delete `/etc/ssh/sshd_config.d/000-headless.conf`. The original
 power settings are in `~/headless/pmset-before.txt`.

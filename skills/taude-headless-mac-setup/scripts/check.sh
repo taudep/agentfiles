@@ -11,7 +11,7 @@ OUT="$(ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" bash -s -- "$MODE" <<'R
 ok() { echo "ok    $1"; }; fail() { echo "FAIL  $1"; }
 t() { local n="$1"; shift; if "$@" > /dev/null 2>&1; then ok "$n"; else fail "$n"; fi; }
 if [ -f ~/headless/verify.sh ]; then bash ~/headless/verify.sh < /dev/null; else fail "~/headless/verify.sh present"; fi
-for c in brew git claude codex pi opencode uv gh nvim emacs doom rex splash nix; do
+for c in brew git claude codex pi opencode uv gh nvim emacs doom lazygit jq fd glow rex splash nix; do
   p="$(zsh -c "command -v $c" < /dev/null)" && ok "$c: $p" || fail "$c on the SSH PATH"
 done
 # Just after a restart, macOS may refuse the first launch of Rex (launchd retries

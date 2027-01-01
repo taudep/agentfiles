@@ -13,8 +13,14 @@ Todd types every password himself: hand him the `ssh -t` command to run in his
 own Terminal, then verify the result over SSH. Before changing a choice made
 here, or when something fails, read [reference.md](reference.md).
 
+**The machine is declared in Nix**: `headlessModule` in `nix-darwin-config`
+(`~/dev/repos/nix-darwin-config`, public GitHub repo `taudep/taude-nix`) holds its
+settings, tools and services. Scripts here only bootstrap what Nix can't install.
+
 **Already set up?** Run `$SKILL/scripts/check.sh HOST` and fix only what it
-reports. To add a tool, install it over SSH and add it to `scripts/dev-tools.sh`.
+reports. To add a tool or change a setting, edit `headlessModule`, build it, get
+the change merged, then have Todd run step 4's command. Add the tool to
+`scripts/check.sh` too.
 
 ## 1. SSH access
 
@@ -62,28 +68,27 @@ background, and a restart before it ends stops at the unlock screen.
 If he keeps it on, every restart waits until he runs `ssh USER@HOST` and types
 his password to unlock the disk; the rest of this skill still applies.
 
-## 4. Stage and run the setup
+## 4. Declare and apply
 
-Key-only SSH is about to lock out every machine without a listed key. Ask for a
-second device's public key (`--key`, repeatable) or a backup of this one.
+1. In `nix-darwin-config`, use the `headless-mini` entry or add one beside it that
+   calls `headlessModule` with the Mac's `username` and `splashModel`. Give it a
+   generic name: the repo is public, so the real hostname stays out.
+2. Key-only SSH is about to lock out every machine without a listed key. Ask for
+   a second device's public key, or a backup of this one, and list them in
+   `sshKeys`.
+3. Build it: `nix build --no-link .#darwinConfigurations.NAME.system`. Push it.
+4. Copy the script over, then Todd runs it. `BRANCH` is only for an unmerged change:
 
-```sh
-$SKILL/scripts/stage.sh HOST [--model MODEL] [--key OTHER.pub]...
-```
-
-It changes no settings: it writes `~/headless` and `~/splash-server` on the Mac.
-If this computer has Nix, trial-build the config it prints the path of. Then
-Todd runs:
-
-```sh
-ssh -t HOST '~/headless/setup.sh'
-```
+   ```sh
+   ssh HOST mkdir -p headless && scp $SKILL/scripts/setup.sh HOST:headless/
+   ssh -t HOST '~/headless/setup.sh NAME [BRANCH]'
+   ```
 
 It asks for the admin password, possibly more than once, and Homebrew may want
-Return pressed. It installs Homebrew, the dev tools, Splash, Nix and nix-darwin,
-then starts both services. It is safe to run again after a failure.
+Return pressed. It is safe to run again after a failure. To build without
+switching, put `BUILD_ONLY=1` before it.
 
-**Tailscale** is on unless staged with `--no-tailscale`. Todd joins it, opening
+**Tailscale** is on in `headlessModule`. Todd joins it, opening
 the link this prints in a browser signed in to his tailnet:
 
 ```sh

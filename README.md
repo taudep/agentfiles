@@ -24,7 +24,7 @@ Each skill lives in its own directory containing a `SKILL.md` (the instructions 
 | [making-explainer-videos](skills/making-explainer-videos/SKILL.md) | Paper/PDF → tight narrated vertical explainer video (YouTube Shorts style): Remotion template, ElevenLabs v4 voice with word-synced captions, camera zooms and highlights on the source's real quotes and figures. |
 | [python-cli](skills/python-cli/SKILL.md) | Opinionated guide for building Python CLI programs — `uv` for packages, `click`/`rich`/`textual` for CLI/TUI, XDG config conventions, single-file scripts with PEP 723 inline dependencies. |
 | [taude](skills/taude/SKILL.md) | Maintains a personal LLM wiki inside an Obsidian vault — ingests articles archivore scrapes daily into synthesized, cross-referenced topic pages. |
-| [taude-headless-mac-setup](skills/taude-headless-mac-setup/SKILL.md) | Sets up an Apple silicon Mac as an always-on headless machine over SSH — key-only SSH, nix-darwin, Splash local inference, Rex at boot, and dev tools (Claude Code, Codex, Pi, OpenCode, uv, gh). |
+| [taude-headless-mac-setup](skills/taude-headless-mac-setup/SKILL.md) | Sets up an Apple silicon Mac as an always-on headless machine over SSH — key-only SSH, nix-darwin, Splash local inference, Rex at boot, and dev tools, declared in nix-darwin-config. |
 | [ux-review-laws-of-ux](skills/ux-review-laws-of-ux/SKILL.md) | Reviews UI/UX designs (artifacts, prototypes, screenshots) against the 30 laws from [lawsofux.com](https://lawsofux.com/), grouped into seven review lenses, with a ranked findings table. |
 
 ### incoming/
