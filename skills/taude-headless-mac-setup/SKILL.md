@@ -75,7 +75,8 @@ his password to unlock the disk; the rest of this skill still applies.
 ## 4. Declare and apply
 
 1. In `nix-darwin-config`, use the `headless-mini` entry or add one beside it with
-   the Mac's `headless.user`, `headless.sshKeys` and, if wanted, `splash.model`. Give it a
+   the Mac's `headless.user`, `headless.sshKeys`, `devTools.remotePrompt = true` and,
+   if wanted, `splash.model`. Give it a
    generic name: the repo is public, so the real hostname stays out.
 2. Key-only SSH is about to lock out every machine without a listed key. Ask for
    a second device's public key, or a backup of this one, and list them in
@@ -125,6 +126,12 @@ ssh HOST bash -s < $SKILL/scripts/doom.sh
 ```
 
 Done when its last line is `doom installed`.
+
+Install LazyVim's plugins now, so the first `nvim` opens ready:
+
+```sh
+ssh HOST 'nvim --headless "+Lazy! sync" +qa'
+```
 
 ## 6. Restart test
 

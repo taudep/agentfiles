@@ -10,6 +10,8 @@
 | codex, opencode, pi-coding-agent, gh, node, superfile (`spf`), uv | `dev-tools.nix`, through Homebrew |
 | Shell setup, aliases, dotfiles from `dot-local` | `dev-tools.nix` |
 | Homebrew, Command Line Tools, Nix, Claude Code | `scripts/setup.sh`: Nix can't bootstrap itself or Homebrew, and Claude Code updates itself |
+| LazyVim | config: `dev-tools.nix`, from its starter repo; it manages its own plugins |
+| Prompt with the Mac's name, in orange | `devTools.remotePrompt`, set in the machine's entry |
 | Doom Emacs | `scripts/doom.sh`: it manages its own packages |
 
 System settings come from the [headless](https://github.com/kunchenguid/headless)
