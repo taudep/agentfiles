@@ -14,6 +14,13 @@ if [ -f ~/headless/verify.sh ]; then bash ~/headless/verify.sh < /dev/null; else
 for c in brew git claude codex pi opencode uv gh rex splash nix; do
   p="$(zsh -c "command -v $c" < /dev/null)" && ok "$c: $p" || fail "$c on the SSH PATH"
 done
+# Just after a restart, macOS may refuse the first launch of Rex (launchd retries
+# after 30 seconds) and Splash is still loading its model.
+for _ in $(seq 1 15); do
+  launchctl print system/local.rex 2> /dev/null | grep -q '^	state = running' \
+    && curl -sf -m 2 http://127.0.0.1:8000/ready > /dev/null && break
+  sleep 4
+done
 for s in rex splash; do
   launchctl print system/local.$s 2> /dev/null | grep -q '^	state = running' && ok "local.$s service running" || fail "local.$s service running"
 done

@@ -64,6 +64,11 @@ Edit `~/headless/machine.nix` or `settings.json` on the Mac; Todd then runs
   reports this as "rex was not found on HOST".
 - **Locked out**: with password login off, a lost key means a screen and
   keyboard. Add keys to `sshKeys` in `settings.json`.
+- **Rex down right after a restart**: `launchctl print system/local.rex` shows
+  `OS_REASON_EXEC`, and the system log says "Security policy would not allow
+  process". macOS refused the first launch, seconds into boot; launchd's retry 30
+  seconds later ran. `check.sh` waits for it. If the retries fail too, check the
+  app with `spctl -a -vv /Applications/Rex.app` before clearing its quarantine.
 - **Wi-Fi**: Ethernet is the safer link for a headless Mac, above all with
   FileVault on, where unlocking over Wi-Fi is untested.
 - **macOS updates** install and restart by themselves. That is fine with
